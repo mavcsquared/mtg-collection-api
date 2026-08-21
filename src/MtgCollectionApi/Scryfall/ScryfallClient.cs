@@ -33,4 +33,18 @@ public class ScryfallClient(HttpClient httpClient)
 
         return await response.Content.ReadFromJsonAsync<ScryfallCard>(cancellationToken: cancellationToken);
     }
+
+    public async Task<ScryfallCard?> GetByIdAsync(string scryfallId, CancellationToken cancellationToken = default)
+    {
+        var response = await httpClient.GetAsync($"cards/{Uri.EscapeDataString(scryfallId)}", cancellationToken);
+
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+
+        response.EnsureSuccessStatusCode();
+
+        return await response.Content.ReadFromJsonAsync<ScryfallCard>(cancellationToken: cancellationToken);
+    }
 }

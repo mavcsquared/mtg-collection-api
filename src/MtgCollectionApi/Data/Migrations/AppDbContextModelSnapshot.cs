@@ -22,6 +22,55 @@ namespace MtgCollectionApi.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("MtgCollectionApi.Data.CollectionCard", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("AddedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("BackImageUrl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ManaCost")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("OracleText")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Power")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ScryfallCardId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Toughness")
+                        .HasColumnType("text");
+
+                    b.Property<string>("TypeLine")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "ScryfallCardId")
+                        .IsUnique();
+
+                    b.ToTable("CollectionCards");
+                });
+
             modelBuilder.Entity("MtgCollectionApi.Data.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -45,6 +94,17 @@ namespace MtgCollectionApi.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("MtgCollectionApi.Data.CollectionCard", b =>
+                {
+                    b.HasOne("MtgCollectionApi.Data.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 #pragma warning restore 612, 618
         }
